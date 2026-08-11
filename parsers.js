@@ -65,8 +65,27 @@ const parseProxyNova = function ($, meta) {
   return proxies;
 };
 
+const parsePzzqzApi = ($, meta) => {
+  try {
+    const content = $.html();
+    const data = JSON.parse(content);
+    const list = Array.isArray(data) ? data : (data.data ? data.data : [data]);
+    return list.map(item => ({
+      ...meta,
+      ip: item.ip,
+      port: item.port,
+      type: item.type || "HTTP",
+      anonymity: item.anonymity || "unknown",
+      country: item.country || "unknown",
+    }));
+  } catch (error) {
+    return [];
+  }
+};
+
 module.exports = {
   parseFreeProxyList,
   parseSocksProxy,
   parseProxyNova,
+  parsePzzqzApi,
 };

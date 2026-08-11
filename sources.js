@@ -2,6 +2,7 @@ const {
   parseFreeProxyList,
   parseSocksProxy,
   parseProxyNova,
+  parsePzzqzApi,
 } = require("./parsers");
 
 module.exports = [
@@ -42,6 +43,11 @@ module.exports = [
       "https://www.proxynova.com/proxy-server-list/country-th/",
     ],
     parse: parseProxyNova,
+    method: "GET",
+  },
+  {
+    url: "http://pzzqz.com/",
+    parse: parsePzzqzApi,
     method: "GET",
   },
 ];
